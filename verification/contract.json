@@ -1,0 +1,8 @@
+{
+  "scope": "浏览器 Web Storage 配额管理引擎，按字节上限统计已用空间、阻止超出配额写入并校验非空键名。",
+  "domain": "已用字节、配额上限、键长与值长组合共 48 组存储写入验证。",
+  "mutant": [
+    "    if st.used_bytes + delta > st.quota_bytes {",
+    "    if st.used_bytes + delta > st.quota_bytes + 1000 {"
+  ]
+}
