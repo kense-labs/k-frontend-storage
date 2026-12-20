@@ -1,7 +1,7 @@
 namespace frontend_storage;
 
 import std;
-import .internal.core;
+import .internal.frontend_storage_core;
 
 struct WebStorage {
     used_bytes:  i64 = 0,
@@ -27,7 +27,7 @@ fn store_key(st: WebStorage&, key: const u8[:], val: const u8[:]) -> StoreResult
     if key.len == 0 || st.quota_bytes <= 0 || st.used_bytes < 0 {
         return StoreResult { ok: false, rc: 1, used_bytes: st.used_bytes, remaining: st.quota_bytes - st.used_bytes };
     }
-    let delta = core::entry_bytes(key.len, val.len);
+    let delta = frontend_storage_core::entry_bytes(key.len, val.len);
     if st.used_bytes + delta > st.quota_bytes {
         return StoreResult { ok: false, rc: 2, used_bytes: st.used_bytes, remaining: st.quota_bytes - st.used_bytes };
     }
