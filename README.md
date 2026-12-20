@@ -1,6 +1,6 @@
 # k-frontend-storage
 
-K1344 · 本地网页存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1344 · 本地网页存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 浏览器 Web Storage 配额管理引擎，按字节上限统计已用空间、阻止超出配额写入并校验非空键名。
 
@@ -11,7 +11,7 @@ K1344 · 本地网页存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import frontend_storage;`：
 
 ```sh
-k add kense-labs/k-frontend-storage --version "^0.1.0"
+k add kense-labs/k-frontend-storage --version "^0.1.1"
 k lock
 k audit
 ```
