@@ -12,5 +12,9 @@ fn main() {
 
     let ek = frontend_storage::store_key(ws, "", "x");
     assert(!ek.ok && ek.rc == 1);
+    assert(frontend_storage::storage_diagnostic(0) == "ok");
+    assert(frontend_storage::storage_diagnostic(1) == "invalid_storage_key_or_value");
+    assert(frontend_storage::storage_diagnostic(2) == "quota_exceeded_error");
+    assert(frontend_storage::storage_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
