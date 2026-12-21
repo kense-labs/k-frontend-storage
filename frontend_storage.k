@@ -16,14 +16,14 @@ struct StoreResult {
     remaining:  i64  = 0,
 }
 
-fn storage_diagnostic(rc: i64) -> const u8[:] {
+inline fn storage_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_storage_key_or_value"; }
     if rc == 2 { return "quota_exceeded_error"; }
     return "unknown_error";
 }
 
-fn store_key(st: WebStorage&, key: const u8[:], val: const u8[:]) -> StoreResult {
+inline fn store_key(st: WebStorage&, key: const u8[:], val: const u8[:]) -> StoreResult {
     if key.len == 0 || st.quota_bytes <= 0 || st.used_bytes < 0 {
         return StoreResult { ok: false, rc: 1, used_bytes: st.used_bytes, remaining: st.quota_bytes - st.used_bytes };
     }
